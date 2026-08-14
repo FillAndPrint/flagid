@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>నా దేశం - నా గుర్తింపు ID Card</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+
+/* =====================================================
+   BASIC
+   ===================================================== */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    background:#e2e8f0;
+
+    font-family:'Noto Sans Telugu',Arial,sans-serif;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    padding:20px;
+    gap:20px;
+}
+
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+
+.btn-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+}
+
+.action-btn{
+    border:0;
+    padding:11px 18px;
+
+    border-radius:7px;
+
+    color:#fff;
+
+    font-size:15px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    box-shadow:0 3px 7px rgba(0,0,0,.20);
+
+    font-family:inherit;
+    text-decoration:none;
+}
+
+.home-btn{
+    background:#1e293b;
+}
+
+.refresh-btn{
+    background:#000066;
+}
+
+.download-btn{
+    background:#15803d;
+}
+
+.action-btn:active{
+    transform:scale(.97);
+}
+
+
+/* =====================================================
+   CARD WRAPPER
+   ===================================================== */
+
+.card-wrapper{
+    width:100%;
+    max-width:760px;
+
+    overflow-x:auto;
+
+    padding:5px;
+}
+
+
+/* =====================================================
+   ID CARD
+   ===================================================== */
+
+.id-card{
+    width:700px;
+    height:400px;
+
+    margin:auto;
+
+    position:relative;
+    overflow:hidden;
+
+    background:#fff;
+
+    border:2px solid #cbd5e1;
+    border-radius:18px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.25);
+}
+
+
+/* =====================================================
+   FULL CARD TRICOLOR WAVE
+   ===================================================== */
+
+.flag-top{
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    z-index:1;
+}
+
+.flag-top svg{
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    left:0;
+    top:0;
+
+    display:block;
+}
+
+
+/* =====================================================
+   CARD CONTENT
+   ===================================================== */
+
+.card-content{
+    position:relative;
+
+    z-index:5;
+
+    width:100%;
+    height:100%;
+
+    padding:17px 25px;
+}
+
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.header{
+    text-align:center;
+
+    height:65px;
+}
+
+.header-title{
+    font-size:40px;
+
+    line-height:50px;
+
+    font-weight:900;
+
+    color:#fff;
+
+    text-shadow:
+        -2px -2px 0 #000080,
+        2px -2px 0 #000080,
+        -2px 2px 0 #000080,
+        2px 2px 0 #000080,
+        3px 3px 5px rgba(0,0,0,.45);
+}
+
+
+/* =====================================================
+   BODY
+   ===================================================== */
+
+.card-body{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    height:235px;
+
+    margin-top:10px;
+}
+
+
+/* =====================================================
+   LEFT DETAILS
+   ===================================================== */
+
+.details{
+    width:62%;
+
+    padding-top:28px;
+}
+
+.field-group{
+    display:flex;
+
+    align-items:center;
+
+    margin-bottom:22px;
+
+    min-height:45px;
+}
+
+.label{
+    width:115px;
+
+    flex-shrink:0;
+
+    font-size:25px;
+
+    font-weight:800;
+
+    color:#111;
+}
+
+.name-input{
+    width:100%;
+
+    border:0;
+
+    border-bottom:2px solid #333;
+
+    background:transparent;
+
+    outline:none;
+
+    color:#000;
+
+    font-family:
+        Arial,
+        'Noto Sans Telugu',
+        sans-serif;
+
+    font-size:27px;
+
+    font-weight:900;
+
+    padding:3px 2px;
+}
+
+.name-input::placeholder{
+    color:#777;
+
+    font-weight:500;
+}
+
+.value-id{
+    flex:1;
+
+    font-family:Arial,sans-serif;
+
+    font-size:27px;
+
+    font-weight:900;
+
+    border-bottom:2px solid #333;
+
+    padding:3px 2px;
+}
+
+
+/* =====================================================
+   RIGHT COLUMN
+   PHOTO + APPROVED + SIGNATURE
+   ===================================================== */
+
+.photo-section{
+    width:34%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:flex-start;
+
+    padding-top:0;
+}
+
+
+/* =====================================================
+   PHOTO
+   ===================================================== */
+
+.photo-frame{
+    width:165px;
+    height:185px;
+
+    border:5px solid #fff;
+
+    outline:3px solid #ff9933;
+
+    border-radius:14px;
+
+    overflow:hidden;
+
+    background:#f8fafc;
+
+    box-shadow:
+        0 4px 10px rgba(0,0,0,.25),
+        0 0 0 3px rgba(19,136,8,.45);
+
+    cursor:pointer;
+}
+
+.photo-frame img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+}
+
+.photo-frame input{
+    display:none;
+}
+
+
+/* =====================================================
+   APPROVED BY
+   ===================================================== */
+
+.approved-block{
+    width:175px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    margin-top:7px;
+}
+
+.approved-text{
+    font-family:Arial,sans-serif;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:#111;
+
+    line-height:16px;
+
+    transform:translateY(5px);
+}
+
+
+/* =====================================================
+   SIGNATURE
+   ===================================================== */
+
+.signature-area{
+    width:175px;
+
+    height:55px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+.signature-img{
+    width:165px;
+    height:55px;
+
+    object-fit:contain;
+    object-position:center;
+
+    display:block;
+
+    /*
+       Slightly left
+       Slightly down
+       Right side raised
+    */
+
+    transform:
+        translate(-8px, 2px)
+        rotate(-7deg);
+
+    transform-origin:center center;
+}
+
+
+/* =====================================================
+   FOOTER / SLOGAN
+   ===================================================== */
+
+.footer{
+    position:absolute;
+
+    left:25px;
+    right:25px;
+
+    bottom:12px;
+
+    height:55px;
+
+    display:flex;
+
+    justify-content:flex-start;
+
+    align-items:flex-end;
+}
+
+.slogan{
+    font-size:23px;
+
+    font-weight:900;
+
+    color:#fff;
+
+    text-shadow:
+        2px 2px 4px #000,
+        -1px -1px 1px #000;
+
+    max-width:500px;
+
+    line-height:1.35;
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media(max-width:760px){
+
+    body{
+        padding:10px;
+    }
+
+    .card-wrapper{
+        width:100%;
+
+        overflow-x:auto;
+    }
+
+}
+
+
+/* =====================================================
+   PRINT
+   ===================================================== */
+
+@media print{
+
+    body{
+        background:#fff;
+
+        padding:0;
+    }
+
+    .btn-container{
+        display:none;
+    }
+
+    .card-wrapper{
+        overflow:visible;
+    }
+
+    .id-card{
+        box-shadow:none;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     BUTTONS
+     ===================================================== -->
+
+<div class="btn-container">
+
+    <a
+        href="https://fillandprint.github.io"
+        class="action-btn home-btn">
+
+        Home
+
+    </a>
+
+    <button
+        class="action-btn refresh-btn"
+        onclick="generate8DigitID()">
+
+        New ID Generate
+
+    </button>
+
+    <button
+        class="action-btn download-btn"
+        onclick="downloadCard()">
+
+        Download Card
+
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+     CARD
+     ===================================================== -->
+
+<div class="card-wrapper">
+
+<div
+    class="id-card"
+    id="cardToDownload">
+
+
+    <!-- =================================================
+         SINGLE FULL-CARD TRICOLOR WAVE
+         ================================================= -->
+
+    <div class="flag-top">
+
+        <svg
+            viewBox="0 0 700 350"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+
+                <!-- SAFFRON -->
+
+                <linearGradient
+                    id="saffronGradient"
+                    x1="0"
+                    y1="0"
+                    x2="1"
+                    y2="0">
+
+                    <stop
+                        offset="0%"
+                        stop-color="#F57C00"/>
+
+                    <stop
+                        offset="45%"
+                        stop-color="#FF9933"/>
+
+                    <stop
+                        offset="100%"
+                        stop-color="#FFB04A"/>
+
+                </linearGradient>
+
+
+                <!-- GREEN -->
+
+                <linearGradient
+                    id="greenGradient"
+                    x1="0"
+                    y1="0"
+                    x2="1"
+                    y2="0">
+
+                    <stop
+                        offset="0%"
+                        stop-color="#0B6E08"/>
+
+                    <stop
+                        offset="50%"
+                        stop-color="#138808"/>
+
+                    <stop
+                        offset="100%"
+                        stop-color="#1BA512"/>
+
+                </linearGradient>
+
+
+                <!-- WHITE -->
+
+                <linearGradient
+                    id="whiteGradient"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1">
+
+                    <stop
+                        offset="0%"
+                        stop-color="#FFFFFF"/>
+
+                    <stop
+                        offset="50%"
+                        stop-color="#FFFFFF"/>
+
+                    <stop
+                        offset="100%"
+                        stop-color="#F7F7F7"/>
+
+                </linearGradient>
+
+            </defs>
+
+
+            <!-- =================================================
+                 SAFFRON
+                 ================================================= -->
+
+            <path
+                d="
+                M0 0
+                H700
+                V125
+
+                C620 155
+                540 148
+                455 118
+
+                C355 82
+                270 72
+                175 108
+
+                C105 134
+                50 132
+                0 112
+
+                Z
+                "
+
+                fill="url(#saffronGradient)"
+            />
+
+
+            <!-- =================================================
+                 WHITE
+                 ================================================= -->
+
+            <path
+                d="
+                M0 112
+
+                C50 132
+                105 134
+                175 108
+
+                C270 72
+                355 82
+                455 118
+
+                C540 148
+                620 155
+                700 125
+
+                V245
+
+                C620 275
+                540 270
+                450 235
+
+                C355 198
+                270 190
+                175 225
+
+                C105 250
+                50 248
+                0 230
+
+                Z
+                "
+
+                fill="url(#whiteGradient)"
+            />
+
+
+            <!-- =================================================
+                 GREEN
+                 ================================================= -->
+
+            <path
+                d="
+                M0 230
+
+                C50 248
+                105 250
+                175 225
+
+                C270 190
+                355 198
+                450 235
+
+                C540 270
+                620 275
+                700 245
+
+                V400
+
+                H0
+
+                Z
+                "
+
+                fill="url(#greenGradient)"
+            />
+
+
+            <!-- =================================================
+                 SUBTLE WAVE
+                 ================================================= -->
+
+            <path
+                d="
+                M0 255
+
+                C90 280
+                165 270
+                250 245
+
+                C340 218
+                430 235
+                520 267
+
+                C585 290
+                645 286
+                700 270
+
+                V400
+                H0
+                Z
+                "
+
+                fill="rgba(255,255,255,0.04)"
+            />
+
+        </svg>
+
+    </div>
+
+
+    <!-- =================================================
+         CARD CONTENT
+         ================================================= -->
+
+    <div class="card-content">
+
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <div class="header-title">
+
+                నా దేశం - నా గుర్తింపు
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             MAIN BODY
+             ================================================= -->
+
+        <div class="card-body">
+
+
+            <!-- LEFT DETAILS -->
+
+            <div class="details">
+
+
+                <div class="field-group">
+
+                    <span class="label">
+
+                        పేరు :
+
+                    </span>
+
+                    <input
+                        type="text"
+
+                        id="nameInput"
+
+                        class="name-input"
+
+                        value="G.RAM PANDU"
+
+                        placeholder="పేరు నమోదు చేయండి">
+
+                </div>
+
+
+                <div class="field-group">
+
+                    <span class="label">
+
+                        ID నం. :
+
+                    </span>
+
+                    <span
+                        class="value-id"
+                        id="random-id">
+
+                        19780689
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 RIGHT SINGLE COLUMN
+                 ================================================= -->
+
+            <div class="photo-section">
+
+
+                <!-- PHOTO -->
+
+                <div
+                    class="photo-frame"
+                    onclick="openPhotoPicker()">
+
+                    <img
+                        id="userPhoto"
+                        alt="User Photo">
+
+                    <input
+                        type="file"
+
+                        id="photoInput"
+
+                        accept="image/*"
+
+                        onchange="loadPhoto(event)">
+
+                </div>
+
+
+                <!-- APPROVED -->
+
+                <div class="approved-block">
+
+                    <div class="approved-text">
+
+                        Approved by
+
+                    </div>
+
+
+                    <!-- SIGNATURE -->
+
+                    <div class="signature-area">
+
+                        <img
+                            class="signature-img"
+
+                            id="signatureImage"
+
+                            src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiLY40d1BAd7OSdTbW5uc7F-rq8z4OBV0h1EvaT-p52S3sLvndIPsP8WkSp3rvZSeI4j1x0GDY2JBJiZEgqXNmSyIOD-PRzBJSCaGBmA3siVit3PX_AbniJ9MFOnsqm_OV-mGHbB75DWTFYIBgkUeZuG9AG8tk_8Lip9fS5YQvKDsQohLFqDv3HInSMCgAl/s1600/1002757563.png"
+
+                            alt="Signature">
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             SLOGAN
+             ================================================= -->
+
+        <div class="footer">
+
+            <div class="slogan">
+
+                రెపరెపలా జెండా నాకు గర్వ కారణం
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   RANDOM ID
+   ===================================================== */
+
+function generate8DigitID(){
+
+    const randomID =
+        Math.floor(
+            10000000 +
+            Math.random() * 90000000
+        );
+
+    document.getElementById(
+        'random-id'
+    ).innerText = randomID;
+
+}
+
+
+/* =====================================================
+   PHOTO PICKER
+   ===================================================== */
+
+function openPhotoPicker(){
+
+    document
+        .getElementById('photoInput')
+        .click();
+
+}
+
+
+/* =====================================================
+   LOAD PHOTO
+   ===================================================== */
+
+function loadPhoto(event){
+
+    const file =
+        event.target.files[0];
+
+    if(!file){
+        return;
+    }
+
+    const reader =
+        new FileReader();
+
+    reader.onload =
+        function(e){
+
+            document.getElementById(
+                'userPhoto'
+            ).src = e.target.result;
+
+        };
+
+    reader.readAsDataURL(file);
+
+}
+
+
+/* =====================================================
+   DEFAULT PHOTO
+   ===================================================== */
+
+function setDefaultPhoto(){
+
+    const svg = `
+
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+
+        width="330"
+        height="370"
+
+        viewBox="0 0 330 370">
+
+        <rect
+            width="330"
+            height="370"
+            fill="#f8fafc"/>
+
+        <circle
+            cx="165"
+            cy="125"
+            r="60"
+            fill="#cbd5e1"/>
+
+        <path
+            d="
+            M55 330
+            C60 240
+            110 205
+            165 205
+            C220 205
+            270 240
+            275 330
+            "
+
+            fill="#cbd5e1"/>
+
+        <text
+            x="165"
+            y="355"
+
+            text-anchor="middle"
+
+            font-family="Arial"
+
+            font-size="18"
+
+            fill="#475569">
+
+            PHOTO
+
+        </text>
+
+    </svg>
+
+    `;
+
+    const blob =
+        new Blob(
+            [svg],
+            {
+                type:'image/svg+xml'
+            }
+        );
+
+    document.getElementById(
+        'userPhoto'
+    ).src =
+        URL.createObjectURL(blob);
+
+}
+
+
+/* =====================================================
+   BLOGGER SIGNATURE → BASE64
+   ===================================================== */
+
+function convertBloggerImageToBase64(
+    imgElement
+){
+
+    return new Promise(
+        (resolve) => {
+
+            const img =
+                new Image();
+
+            img.crossOrigin =
+                "anonymous";
+
+            img.src =
+                imgElement.src;
+
+            img.onload =
+                function(){
+
+                    try{
+
+                        const canvas =
+                            document.createElement(
+                                "canvas"
+                            );
+
+                        canvas.width =
+                            img.width;
+
+                        canvas.height =
+                            img.height;
+
+                        const ctx =
+                            canvas.getContext(
+                                "2d"
+                            );
+
+                        ctx.drawImage(
+                            img,
+                            0,
+                            0
+                        );
+
+                        imgElement.src =
+                            canvas.toDataURL(
+                                "image/png"
+                            );
+
+                    }
+                    catch(error){
+
+                        console.log(
+                            "Signature conversion failed:",
+                            error
+                        );
+
+                    }
+
+                    resolve();
+
+                };
+
+            img.onerror =
+                function(){
+
+                    resolve();
+
+                };
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   DOWNLOAD CARD
+   ===================================================== */
+
+async function downloadCard(){
+
+    const card =
+        document.getElementById(
+            'cardToDownload'
+        );
+
+    const button =
+        document.querySelector(
+            '.download-btn'
+        );
+
+    const sigImg =
+        document.getElementById(
+            'signatureImage'
+        );
+
+    const oldText =
+        button.innerText;
+
+
+    button.innerText =
+        'Preparing...';
+
+    button.disabled =
+        true;
+
+
+    try{
+
+        /* WAIT FOR FONTS */
+
+        if(document.fonts){
+
+            await document.fonts.ready;
+
+        }
+
+
+        /* SIGNATURE */
+
+        await convertBloggerImageToBase64(
+            sigImg
+        );
+
+
+        /* WAIT FOR IMAGES */
+
+        const images =
+            card.querySelectorAll(
+                'img'
+            );
+
+
+        for(
+            const img of images
+        ){
+
+            if(!img.complete){
+
+                await new Promise(
+                    resolve => {
+
+                        img.onload =
+                            resolve;
+
+                        img.onerror =
+                            resolve;
+
+                    }
+                );
+
+            }
+
+        }
+
+
+        /* SMALL DELAY */
+
+        await new Promise(
+            resolve =>
+                setTimeout(
+                    resolve,
+                    500
+                )
+        );
+
+
+        /* HTML2CANVAS */
+
+        const canvas =
+            await html2canvas(
+                card,
+                {
+
+                    scale:3,
+
+                    useCORS:true,
+
+                    allowTaint:true,
+
+                    backgroundColor:
+                        '#ffffff',
+
+                    logging:false
+
+                }
+            );
+
+
+        /* DOWNLOAD */
+
+        const link =
+            document.createElement(
+                'a'
+            );
+
+        link.download =
+            'Na_Desam_Na_Gurtimpu_ID_Card.png';
+
+        link.href =
+            canvas.toDataURL(
+                'image/png',
+                1.0
+            );
+
+        document.body.appendChild(
+            link
+        );
+
+        link.click();
+
+        document.body.removeChild(
+            link
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            'Download Error:',
+            error
+        );
+
+        alert(
+            'Card download కాలేదు. మరోసారి ప్రయత్నించండి.'
+        );
+
+    }
+
+
+    button.innerText =
+        oldText;
+
+    button.disabled =
+        false;
+
+}
+
+
+/* =====================================================
+   PAGE LOAD
+   ===================================================== */
+
+window.addEventListener(
+    'load',
+    function(){
+
+        generate8DigitID();
+
+        setDefaultPhoto();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
